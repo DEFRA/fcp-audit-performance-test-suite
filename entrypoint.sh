@@ -55,6 +55,7 @@ jmeter -n -t ${SCENARIOFILE} -e -l "${REPORTFILE}" -o ${JM_REPORTS} -j ${LOGFILE
 -Japi_threads="${API_THREADS:-20}" \
 -Japi_ramp_up_seconds="${API_RAMP_UP_SECONDS:-30}" \
 -Japi_duration_seconds="${API_DURATION_SECONDS:-630}" \
+-Japi_reads_per_second="${API_READS_PER_SECOND:-10}" \
 -Jauth_enabled="${AUTH_ENABLED:-false}" \
 -Jtenant_id="${TENANT_ID}" \
 -Jclient_id="${CLIENT_ID}" \

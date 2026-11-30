@@ -457,6 +457,14 @@ return summary</stringProp>
           </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
+          <!-- Holds GET /api/v1/audit to API_READS_PER_SECOND across all read threads. Each read publishes an
+               audit event, so this sets the extra ingestion load the reads create. The health probe runs once
+               per iteration, so it follows the same rate. 0 removes the limit -->
+          <ConstantThroughputTimer guiclass="TestBeanGUI" testclass="ConstantThroughputTimer" testname="Read rate" enabled="true">
+            <intProp name="calcMode">4</intProp>
+            <stringProp name="throughput">${__groovy(double rate = (props.get('api_reads_per_second') ?: '10') as double; rate &gt; 0 ? rate * 60 : 1e9)}</stringProp>
+          </ConstantThroughputTimer>
+          <hashTree/>
           <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="Authorization Header" enabled="true">
             <collectionProp name="HeaderManager.headers">
               <elementProp name="" elementType="Header">
