@@ -7,6 +7,7 @@ fcp-audit's primary function is to ingest audit messages that FCP services publi
 1. **Ingestion**: how quickly fcp-audit consumes a known volume of audit messages from its queue and stores them
 2. **API read performance**: how the audit API responds under sustained concurrent load
 
+- [Code quality checks](#code-quality-checks)
 - [Licence](#licence)
   - [About the licence](#about-the-licence)
 
@@ -151,6 +152,11 @@ To run the check on staged files by hand:
 ```bash
 npm run check:synthetic-ids
 ```
+
+## Code quality checks
+
+After installing the development dependencies, run `npm run check` locally before opening a pull
+request. CI runs the same code quality checks.
 
 ## Licence
 
