@@ -27,6 +27,7 @@ The `fcp-audit-performance-test-suite` can be ran locally via Docker compose.
 You will first need to run the service you wish to test against locally.
 
 Once this is complete, you can trigger a local test run:
+
 ```
 ./test.sh
 ```
@@ -76,23 +77,23 @@ To find the read rate fcp-audit can sustain while keeping on top of its queue, r
 
 ### Ingestion test configuration
 
-| Variable | Default | Description |
-| --- | --- | --- |
-| `DISABLE_EVENTS` | `false` | Skip the ingestion test |
-| `INGEST_REPETITIONS` | `5000` | Repetitions passed to the stub's simulate endpoint |
-| `INGEST_AUDIT_EVENTS_PER_REPETITION` | `2` | Audit records stored per repetition. This must match the stub's scenarios: it publishes `event`, `auditEvent` and `socEvent`, and only the first two contain an `audit` section that fcp-audit stores |
-| `INGEST_TIMEOUT_SECONDS` | `600` | How long to wait for ingestion before failing the test |
-| `INGEST_POLL_INTERVAL_MS` | `2000` | How often to poll the audit summary |
-| `INGEST_PUBLISHERS` | `10` | Number of simulate requests the repetitions are split across. The stub publishes them in parallel, so raise this until messages are published faster than fcp-audit consumes them. If the stub's CPU is maxed out, raise the stub's instance count instead |
+| Variable                             | Default | Description                                                                                                                                                                                                                                                |
+| ------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DISABLE_EVENTS`                     | `false` | Skip the ingestion test                                                                                                                                                                                                                                    |
+| `INGEST_REPETITIONS`                 | `5000`  | Repetitions passed to the stub's simulate endpoint                                                                                                                                                                                                         |
+| `INGEST_AUDIT_EVENTS_PER_REPETITION` | `2`     | Audit records stored per repetition. This must match the stub's scenarios: it publishes `event`, `auditEvent` and `socEvent`, and only the first two contain an `audit` section that fcp-audit stores                                                      |
+| `INGEST_TIMEOUT_SECONDS`             | `600`   | How long to wait for ingestion before failing the test                                                                                                                                                                                                     |
+| `INGEST_POLL_INTERVAL_MS`            | `2000`  | How often to poll the audit summary                                                                                                                                                                                                                        |
+| `INGEST_PUBLISHERS`                  | `10`    | Number of simulate requests the repetitions are split across. The stub publishes them in parallel, so raise this until messages are published faster than fcp-audit consumes them. If the stub's CPU is maxed out, raise the stub's instance count instead |
 
 ### API read load configuration
 
-| Variable | Default | Description |
-| --- | --- | --- |
-| `API_THREADS` | `20` | Concurrent threads calling the API |
-| `API_RAMP_UP_SECONDS` | `30` | Time taken to start all the threads |
-| `API_DURATION_SECONDS` | `630` | How long the read load runs, including the ramp-up |
-| `API_READS_PER_SECOND` | `10` | Target rate of `GET /api/v1/audit` calls across all threads. `0` removes the limit |
+| Variable               | Default | Description                                                                        |
+| ---------------------- | ------- | ---------------------------------------------------------------------------------- |
+| `API_THREADS`          | `20`    | Concurrent threads calling the API                                                 |
+| `API_RAMP_UP_SECONDS`  | `30`    | Time taken to start all the threads                                                |
+| `API_DURATION_SECONDS` | `630`   | How long the read load runs, including the ramp-up                                 |
+| `API_READS_PER_SECOND` | `10`    | Target rate of `GET /api/v1/audit` calls across all threads. `0` removes the limit |
 
 ## Authentication
 
@@ -168,4 +169,3 @@ information providers in the public sector to license the use and re-use of thei
 licence.
 
 It is designed to encourage use and re-use of information freely and flexibly, with only a few conditions.
-
