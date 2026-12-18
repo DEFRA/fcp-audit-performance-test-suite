@@ -9,7 +9,8 @@
     "format": "prettier --log-level warn --write .",
     "format:check": "prettier --check .",
     "lint": "npm run format:check",
-    "lint:fix": "npm run format"
+    "lint:fix": "npm run format",
+    "check": "npm run lint"
   },
   "license": "OGL-UK-3.0",
   "devDependencies": {
