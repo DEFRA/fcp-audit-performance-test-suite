@@ -40,6 +40,6 @@ jobs:
         run: npm run check
 
       - name: Build the test suite
-        uses: DEFRA/cdp-build-action/build-test@550c4792fac07cfd59eaea469bc0a17ce202cced # main
+        uses: DEFRA/cdp-build-action/build-test@e83560012e928c0161318ab9f7aeaebd9f0d77d1 # main
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
